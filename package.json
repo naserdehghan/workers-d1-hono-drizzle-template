@@ -6,23 +6,22 @@
     "test": "vitest",
     "cf-typegen": "wrangler types",
     "db:create": "wrangler d1 create",
-    "db:generate": "drizzle-kit generate:sqlite",
+    "db:generate": "drizzle-kit generate",
     "db:apply": "wrangler d1 migrations apply"
   },
   "dependencies": {
-    "@hono/swagger-ui": "^0.5.1",
-    "@hono/zod-openapi": "^0.19.6",
-    "drizzle-orm": "^0.43.1",
-    "hono": "^4.7.9",
-    "uuid": "^11.1.0",
-    "zod": "^3.24.4"
+    "@hono/swagger-ui": "^0.6.5",
+    "@hono/zod-openapi": "^1.7.1",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.6",
+    "uuid": "^14.0.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.8.19",
-    "@cloudflare/workers-types": "^4.20250515.0",
-    "@types/uuid": "^10.0.0",
-    "drizzle-kit": "^0.31.1",
-    "wrangler": "^4.15.2",
-    "vitest": "~3.0.7"
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "drizzle-kit": "^0.31.11",
+    "vitest": "~5.1.2",
+    "wrangler": "^4.177.0"
   }
 }
