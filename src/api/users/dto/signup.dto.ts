@@ -1,7 +1,7 @@
 import { z } from "@hono/zod-openapi";
 
 export const SignupBody = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(8),
 });
 

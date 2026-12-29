@@ -1,9 +1,9 @@
 import { Context, Next } from "hono";
-import { decode, verify } from "hono/jwt";
-import { Bindings } from "../configs/workers";
+import { verify } from "hono/jwt";
+import { Bindings, Variables } from "../configs/workers";
 
 export const auth = async (
-  ctx: Context<{ Bindings: Bindings }>,
+  ctx: Context<{ Bindings: Bindings; Variables: Variables }>,
   next: Next
 ) => {
   const authorization = ctx.req.header("Authorization");
@@ -13,13 +13,12 @@ export const auth = async (
     return ctx.json({ message: "Unauthorized" }, 401);
   }
 
-  const isValid = await verify(token, ctx.env.JWT_SECRET);
-
-  if (!isValid) {
+  try {
+    const payload = await verify(token, ctx.env.JWT_SECRET, "HS256");
+    ctx.set("jwtPayload", payload as { id: string });
+  } catch {
     return ctx.json({ message: "Unauthorized" }, 401);
   }
 
-  const { payload } = decode(token);
-  ctx.set("jwtPayload", payload);
   await next();
 };

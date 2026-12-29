@@ -48,7 +48,7 @@ routes.openapi(SigninOpenAPI, async (ctx) => {
 //#region Profile
 routes.use(ProfileOpenAPI.getRoutingPath(), auth);
 routes.openapi(ProfileOpenAPI, async (ctx) => {
-  const userId = ctx.var.jwtPayload.id!;
+  const userId = ctx.var.jwtPayload!.id;
   const user = await ctx.var.usersService.profile(userId);
 
   return ctx.json(
